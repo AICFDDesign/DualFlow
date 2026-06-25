@@ -1,0 +1,16 @@
+# Core dependencies for DualFlow (Python 3.10)
+torch==2.6.0
+torchvision==0.21.0
+numpy==1.26.0
+scipy==1.15.3
+h5py==3.14.0
+einops==0.8.2
+transformers==5.5.4
+PyYAML==6.0.3
+matplotlib==3.10.8
+pandas==1.4.2
+scikit-learn==1.7.2
+tqdm==4.67.3
+requests>=2.31.0
+pyvista==0.48.4
+vtk==9.5.2

@@ -1,0 +1,34 @@
+job_name: "vqgan"
+image_size: [160,384]
+train:
+  train_data_path: "./Data/Flapping/train_data_norm.npy"
+  num_workers: 2
+  batch_size: 16
+  num_epochs: 400
+  save_interval: 50
+  ckpt_path: 0
+  vqgan_pretrained_path: 0
+  disc_pretrained_path: 0
+  disc_start_epoch: 2
+  recLossFn_use_rell2: 1
+gan:
+  hidden_dim: 128
+codebook:
+  codebook_size: 512
+  codebook_dim: 64
+opt:
+  name: "Adam"
+  lr: 0.0002
+  weight_decay: 0.0
+  scheduler: "CosineAnnealingLR"
+test:
+  test_data_path: "./Data/Flapping/test_data_norm.npy"
+  num_workers: 2
+  batch_size: 16
+  interval: 10
+model:
+  dropout_rate: 0.05
+data:
+  mean_stds_path: "./Data/Flapping/mean_stds.npy"
+logging:
+  dir: "./outputs/vqgan/"

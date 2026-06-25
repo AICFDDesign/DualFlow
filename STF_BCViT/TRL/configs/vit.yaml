@@ -1,0 +1,55 @@
+job_name: "vit_spatiotemporal"
+per_frame_token_shape: [8, 24]
+
+model:
+  vocab_size: 512  
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  d_ff: 2048
+  dropout: 0.3
+  max_seq_len: 100
+  spatial_shape: [8, 24]
+  rms_norm_eps: 1.0e-6  # RMSNorm epsilon (same as Llama)
+
+train:
+  sub_t: 1
+  t_slice_size: 50
+  samples_per_trajectory: 90  # Number of samples per trajectory per epoch
+  train_data_path: "./Data/TRL/tokenized_data_NoLipis/tokenized_train_data_sub_t1.npy"
+  num_workers: 2
+  batch_size: 10
+  num_epochs: 500
+  save_interval: 20
+  ckpt_path: 0
+  pretrained_path: 0
+
+codebook:
+  codebook_size: 512
+  codebook_dim: 32
+
+opt:
+  name: "AdamW"
+  type: "CosineAnnealingWithLinearWarmup"
+  lr: 0.0003
+  warmup_epochs: 25
+  weight_decay: 0.1
+
+valid:
+  sub_t: 1
+  t_slice_size: 50
+  interval: 10
+  samples_per_trajectory: 40  # Number of samples per trajectory per epoch
+  valid_data_path: "./Data/TRL/tokenized_data_NoLipis/tokenized_valid_data_sub_t1.npy"
+  batch_size: 10
+  num_workers: 2
+
+infer:
+  stats_path: "./Data/TRL/dataset_statistics.json"
+  test_data_path: "./Data/TRL/test_data.npy"
+  test_token_path: "./Data/TRL/tokenized_data_NoLipis/tokenized_test_data_sub_t1.npy"
+  sub_t: 1
+  t_slice_size: 60
+
+logging:
+  dir: "./outputs/vit/"

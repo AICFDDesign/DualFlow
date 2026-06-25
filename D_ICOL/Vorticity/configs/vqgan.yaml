@@ -1,0 +1,46 @@
+job_name: "vqgan_L2_code1024"
+image_size: [64,64]
+train:
+  train_data_path: "/dataset/train.npy"
+  num_workers: 2
+  flatten_time: true
+  batch_size: 64
+  num_epochs: 300
+  save_interval: 50
+  ckpt_path: 0
+  vqgan_pretrained_path: 0
+  disc_pretrained_path: 0
+  disc_start_epoch: 3
+  recLossFn_use_rell2: 1
+gan:
+  hidden_dim: 128
+codebook:
+  codebook_size: 1024
+  codebook_dim: 32
+opt:
+  name: "Adam"
+  lr: 0.00075
+  weight_decay: 0.0
+  scheduler: "CosineAnnealingLR"
+val:
+  val_data_path: "/dataset/val.npy"
+  num_workers: 2
+  batch_size: 64
+  interval: 10           
+  flatten_time: true
+  smooth: true
+  group: "val"
+test:
+  test_data_path: "/dataset/test.npy"
+  num_workers: 2
+  batch_size: 64
+  interval: 10              
+  flatten_time: true      
+  smooth: true
+  group: "test"
+model:
+  dropout_rate: 0.0
+data:
+  flatten_time: true
+logging:
+  dir: "./outputs/vqgan/"

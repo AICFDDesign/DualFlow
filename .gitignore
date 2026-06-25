@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+.conda/
+conda-meta/
+
+# Large data and model artifacts
+*.npy
+*.npz
+*.mat
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.tar
+*.zip
+*.7z
+
+# Generated datasets and experiment outputs
+**/tokenized_data/
+**/tokenized_data_*/
+outputs/
+**/outputs/
+checkpoints/
+**/checkpoints/
+results/
+**/results/
+inference/
+**/inference/
+test_results/
+**/test_results/
+runs/
+**/runs/
+wandb/
+**/wandb/
+tensorboard/
+**/tensorboard/
+
+# Logs and generated reports
+*.log
+*.out
+*.err
+loss_curve.*
+metrics_*.csv
+metrics_*.json
+predictions_*
+ground_truth_*
+context_*
+
+# Generated figures
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.svg
+*.pdf
+
+# Local editor/system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

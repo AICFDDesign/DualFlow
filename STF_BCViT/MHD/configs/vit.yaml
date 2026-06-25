@@ -1,0 +1,56 @@
+job_name: "vit"
+per_frame_token_shape: [16, 16, 16]
+
+model:
+  vocab_size:  # 512 + 8 special tokens
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  d_ff: 2048
+  dropout: 0.05
+  max_seq_len: 200
+  spatial_shape: [16, 16, 16]
+  rms_norm_eps: 1.0e-6  # RMSNorm epsilon
+
+
+train:
+  sub_t: 1
+  t_slice_size: 24
+  train_data_path: "./data/tokenized_data/tokenized_train_data_sub_t1.npy"
+  num_workers: 2
+  batch_size: 1
+  num_epochs: 200
+  save_interval: 20
+  ckpt_path: 0
+  pretrained_path: 0
+
+codebook:
+  codebook_size: 2048
+  codebook_dim: 32
+
+opt:
+  name: "AdamW"
+  type: "CosineAnnealingWithLinearWarmup"
+  lr: 0.0001
+  warmup_epochs: 20
+  weight_decay: 0.01
+
+valid:
+  sub_t: 1
+  t_slice_size: 24
+  interval: 5
+  valid_data_path: "./data/tokenized_data/tokenized_valid_data_sub_t1.npy"
+  batch_size: 1
+  num_workers: 2
+
+infer:
+  mean_stds_path: "./data/dataset_statistics.json"
+  test_data_path: "./data/test_data.npy"
+  test_token_path: "./data/tokenized_data/tokenized_test_data_sub_t1.npy"
+  num_context_images: 0
+  sub_t: 1
+  t_slice_size: 30
+  num_context_trajectories: 0
+
+logging:
+  dir: "./outputs/vit/"

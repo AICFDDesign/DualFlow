@@ -1,0 +1,75 @@
+job_name: "llama_ddp"
+per_frame_token_shape: [16,16]
+model:
+  vocab_size:   # Size of the vocabulary (should match tokenizer)
+  hidden_size: 384  # Hidden size of the model
+  num_hidden_layers: 8  # Number of transformer layers
+  num_attention_heads: 8  # Number of attention heads
+  intermediate_size: 1536  # Size of the intermediate layer
+  max_position_embeddings: 16384  # Maximum sequence length
+  rms_norm_eps: 1.0e-6  # RMS norm epsilon
+  num_dimensions: 1
+  max_length: 16384
+  bos_token_id:
+  eos_token_id:
+  context_token_id:
+  input_token_id:
+  target_token_id:
+  bot_token_id:
+  eot_token_id:
+  pad_token_id:
+  dropout_rate: 0.0
+data:
+  sub_t: 1
+  train_data_path: "./Data/Vorticity/train.npy"
+  test_data_path: "./Data/Vorticity/test.npy"
+  val_data_path: "./Data/Vorticity/val.npy"
+  ood_data_path: "./Data/Vorticity/ood/val.npy"
+train:
+  sub_t: 1
+  t_slice_size: 10
+  num_context_trajectories: 1
+  train_data_path: "./Data/Vorticity/tokenized_data/tokenized_train_data.npy"
+  num_workers: 4
+  batch_size: 20
+  num_epochs: 200
+  save_interval: 10
+  ckpt_path: 0
+  pretrained_path:
+codebook:
+  codebook_size: 1024
+  codebook_dim: 32
+opt:
+  name: "AdamW"
+  type: "CosineAnnealingWithLinearWarmup"
+  lr: 0.0008
+  warmup_epochs : 2
+  weight_decay: 0.001
+val:
+  sub_t: 1
+  t_slice_size: 10
+  interval: 5
+  num_context_trajectories: 1
+  val_data_path: "./Data/Vorticity/tokenized_data/tokenized_val_data.npy"
+  batch_size: 20
+  num_workers: 2
+test:
+  sub_t: 1
+  t_slice_size: 10
+  interval: 10
+  num_context_trajectories: 1
+  test_data_path: "./Data/Vorticity/tokenized_data/tokenized_test_data.npy"
+  batch_size: 20
+  num_workers: 2
+ood:
+  ood_data_path: "./Data/Vorticity/tokenized_data/tokenized_ood_data.npy"
+infer:
+  test_data_path: "./Data/Vorticity/test.npy"
+  train_data_path: "./Data/Vorticity/train.npy"
+  ood_data_path: "./Data/Vorticity/ood/val.npy"
+  sub_t: 1
+  t_slice_size: 10
+  num_context_trajectories: 1
+
+logging:
+  dir: "./outputs/llama/"

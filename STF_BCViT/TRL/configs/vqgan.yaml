@@ -1,0 +1,48 @@
+job_name: "vqgan"
+image_size: [128,384]
+train:
+  train_data_path: "./Data/TRL/train_data.npy"
+  num_workers: 2
+  batch_size: 16
+  num_epochs: 800
+  save_interval: 100
+  ckpt_path: 0
+  vqgan_pretrained_path: 0
+  disc_pretrained_path: 0
+  disc_start_epoch: 10
+  recLossFn_use_rell2: 1
+  # EMA settings
+  use_ema: false
+  # ema_decay: 0.9999
+  # ema_update_after_step: 0
+  # ema_update_every: 10
+gan:
+  hidden_dim: 128
+codebook:
+  codebook_size: 512
+  codebook_dim: 64
+  # Codebook reset settings
+  reset_unused: true
+  reset_threshold: 1.0
+  reset_interval: 5
+opt:
+  name: "Adam"
+  lr: 0.0002
+  weight_decay: 0.0
+  scheduler: "CosineAnnealingLR"
+test:
+  test_data_path: "./Data/TRL/test_data.npy"
+  num_workers: 2
+  batch_size: 16
+  interval: 20
+valid:
+  valid_data_path: "./Data/TRL/valid_data.npy"
+  num_workers: 2
+  batch_size: 16
+  interval: 10
+model:
+  dropout_rate: 0.05
+data:
+  stats_path: "./Data/TRL/dataset_statistics.json"
+logging:
+  dir: "./outputs/vqgan/"
